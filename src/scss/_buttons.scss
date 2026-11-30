@@ -1,14 +1,13 @@
-
-@use 'variables' as *;
+@use "variables" as *;
 
 .btn-primary {
-    background-color: $primary;
-    border-color: $primary;
-    color: $surface;
+  background-color: $primary;
+  border-color: $primary;
+  color: $surface;
 
-    &:hover {
-        background-color: $secondary;
-        border-color: $secondary;
-        color: $text;
-    }
+  &:hover {
+    background-color: $secondary;
+    border-color: $secondary;
+    color: $text;
+  }
 }

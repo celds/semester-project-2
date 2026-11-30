@@ -44,4 +44,4 @@ ${createNavbar()}
  </main>
  `;
 
- renderListings();
+renderListings();
