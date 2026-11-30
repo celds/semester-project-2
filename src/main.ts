@@ -37,6 +37,9 @@ ${createNavbar()}
 <section id="listings" class="container py-5">
 <div id="listing-container" class="row g-4">
 </div>
+<div class="text-center mt-5">
+<button id="load" class="btn btn-primary">Load more</button>
+</div>
 </section>
  </main>
  `;

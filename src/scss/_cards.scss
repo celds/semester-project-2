@@ -6,6 +6,11 @@
   border-radius: $radius-large;
   overflow: hidden;
   height: 100%;
+
+  &:hover {
+    transform: translate(-4px);
+    box-shadow: 0 8px 20px rgba( 48, 40, 32, 0.08);
+  }
 }
 
 .listing-card-image {
