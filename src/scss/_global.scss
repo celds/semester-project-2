@@ -42,3 +42,60 @@ a {
     border-radius: $radius-large;
   }
 }
+
+.browse-section {
+  padding-top: 30px;
+
+  .browse-header {
+    margin-bottom: 30px;
+
+    h2 {
+      font-size: 2rem;
+      margin-bottom: 8px;
+    }
+
+    p {
+      color: $muted;
+      margin-bottom: 0;
+    }
+  }
+
+  .browse-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+
+.search-wrapper {
+  position: relative;
+  flex: 1;
+  max-width: 450px;
+
+  input {
+    padding: 12px 16px;
+    border-radius: $radius;
+    border: 1px solid $border;
+    background-color: $surface;
+    text-align: left;
+
+    &::placeholder {
+      font-family: "bootstrap-icons";
+      font-size: 18px;
+      color: $muted;
+    }
+
+    &:focus {
+      border-color: $primary;
+      box-shadow: 0 0 0 3px rgba(139, 123, 104, 0.15);
+    }
+  }
+}
+
+  .browse-filters {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+}

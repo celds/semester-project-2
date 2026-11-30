@@ -11,3 +11,22 @@
     color: $text;
   }
 }
+
+.filter-btn {
+  padding: 10px 16px;
+  border: 1px solid $border;
+  border-radius: $radius;
+  background-color: $surface;
+  color: $text;
+  transition: 0.2s;
+
+  &:hover {
+    background-color: $secondary;
+  }
+
+  &.active {
+    background-color: $primary;
+    color: $surface;
+    border-color: $primary;
+  }
+}

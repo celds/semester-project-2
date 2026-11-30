@@ -1,9 +1,11 @@
 import { renderListings } from "./js/listings";
 import "bootstrap/dist/css/bootstrap.min.css";
+import "bootstrap-icons/font/bootstrap-icons.css";
 import "bootstrap";
 import "./scss/main.scss";
 import heroImage from "./assets/hero1.png";
 import { createNavbar } from "./js/navbar";
+
 
 document.querySelector<HTMLDivElement>("#app")!.innerHTML = `
 ${createNavbar()}
@@ -34,9 +36,37 @@ ${createNavbar()}
  </div>
  </section>
 
+ <section class="browse-section container">
+
+ <div class="browse header">
+ <h2> Explore auctions</h2>
+ <p>Find something worth bidding on<p> 
+ </div>
+
+ <div class="browse-toolbar">
+
+ <div class="search-wrapper">
+ <input
+ type="search"
+ id="listing-search"
+ class="form-control"
+ placeholder="&#xF52A;"
+ aria-label="Search listings"
+ />
+ </div>
+
+ <div class="browse-filters">
+ <button class="filter-btn active" type="button">All listings</button>
+  <button class="filter-btn active" type="button">Newest</button>
+   <button class="filter-btn active" type="button">Oldest</button>
+    <button class="filter-btn active" type="button">Endings soon</button>
+    </div>
+    </div>
+
 <section id="listings" class="container py-5">
 <div id="listing-container" class="row g-4">
 </div>
+
 <div class="text-center mt-5">
 <button id="load" class="btn btn-primary">Load more</button>
 </div>
