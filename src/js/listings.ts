@@ -1,10 +1,11 @@
-import { getListings } from "./api";
+import { getListings, getAllListings } from "./api";
 import { createListingCard } from "./listing-card";
 
 export interface Listing {
   id: string;
   title: string;
   description: string;
+  tags?: string[];
   media: {
     url: string;
     alt: string;
@@ -20,6 +21,8 @@ export interface Listing {
 
 let currentPage = 1;
 let isLastPage = false;
+let allListings: Listing[] = [];
+let searchListings: Listing[] = [];
 
 export async function renderListings(): Promise<void> {
   const listingContainer =
@@ -29,9 +32,24 @@ export async function renderListings(): Promise<void> {
 
   const result = await getListings(currentPage);
 
-  listingContainer.innerHTML = result.data
-    .map((listing: Listing) => createListingCard(listing))
-    .join("");
+  allListings = result.data;
+  renderFilteredListings();
+
+  const searchInput =
+    document.querySelector<HTMLInputElement>("#listing-search");
+
+  if (searchInput) {
+    searchInput.oninput = async () => {
+      const searchTerm = searchInput.value.trim();
+
+      if (searchTerm) {
+        if (searchListings.length === 0) {
+          searchListings = await getAllListings();
+        }
+      }
+      renderFilteredListings(searchTerm);
+    };
+  }
 
   isLastPage = result.meta.isLastPage;
 
@@ -59,12 +77,8 @@ async function loadMoreListings(): Promise<void> {
   try {
     const result = await getListings(nextPage);
 
-    listingContainer.insertAdjacentHTML(
-      "beforeend",
-      result.data
-        .map((listing: Listing) => createListingCard(listing))
-        .join(""),
-    );
+    allListings = [...allListings, ...result.data];
+    renderFilteredListings();
 
     currentPage = nextPage;
     isLastPage = result.meta.isLastPage;
@@ -78,4 +92,23 @@ async function loadMoreListings(): Promise<void> {
 
   loadButton.disabled = false;
   loadButton.textContent = "Load more";
+}
+
+function renderFilteredListings(searchTerm = ""): void {
+  const listingContainer =
+    document.querySelector<HTMLDivElement>("#listing-container");
+
+  if (!listingContainer) return;
+
+  const listingsToSearch = searchTerm.trim() ? searchListings : allListings;
+
+  const filteredListings = listingsToSearch.filter((listing) => {
+    return listing.title
+      .toLowerCase()
+      .includes(searchTerm.trim().toLowerCase());
+  });
+
+  listingContainer.innerHTML = filteredListings
+    .map((listing) => createListingCard(listing))
+    .join("");
 }

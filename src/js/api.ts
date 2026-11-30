@@ -7,3 +7,21 @@ export async function getListings(page = 1) {
   console.log(result.meta);
   return result;
 }
+
+export async function getAllListings() {
+  const firstPage = await getListings(1);
+
+  let allListings = firstPage.data;
+  let page = 2;
+  let isLastPage = firstPage.meta.isLastPage;
+
+  while (!isLastPage) {
+    const result = await getListings(page);
+
+    allListings = [...allListings, ...result.data];
+    isLastPage = result.meta.isLastPage;
+    page++;
+  }
+
+  return allListings;
+}
