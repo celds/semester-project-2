@@ -60,8 +60,8 @@ ${createNavbar()}
   <button class="filter-btn" id="sort-oldest" type="button">Oldest</button>
   
 
-  <select id="tag-filter" class="form-select">
-  <option value="">Tags</option>
+  <select id="tag-filter" class="form-select tag-filter">
+  <option value="">All tags</option>
   </select>
   </div>
   </div>

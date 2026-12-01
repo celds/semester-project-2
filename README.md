@@ -4,5 +4,10 @@ http://localhost:5176/
 
 font change
 
+loader listings + loaded + listing load time fix
+
+search icon
 
 npx prettier . --write
+
+

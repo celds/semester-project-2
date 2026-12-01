@@ -20,11 +20,12 @@
   color: $text;
   transition: 0.2s;
 
-  &:hover {
+  &:hover:not(.active) {
     background-color: $secondary;
   }
 
-  &.active {
+  &.active,
+  &.active:hover {
     background-color: $primary;
     color: $surface;
     border-color: $primary;

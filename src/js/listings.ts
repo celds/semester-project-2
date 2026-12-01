@@ -21,9 +21,8 @@ export interface Listing {
 }
 
 let allListings: Listing[] = [];
-let searchListings: Listing[] = [];
 let sortOrder: "newest" | "oldest" | "all" = "all";
-let SelectedTag = "";
+let selectedTag = "";
 
 let displayedCount = 24;
 const listingsPerLoad = 24;
@@ -35,9 +34,28 @@ export async function renderListings(): Promise<void> {
   if (!listingContainer) return;
 
   allListings = await getAllListings();
-  console.log("Listings fetched:", allListings.length);
-  console.log(allListings);
+
+  const tagFilter = document.querySelector<HTMLSelectElement>("#tag-filter");
+
+  if (tagFilter) {
+    const tags = [
+      ...new Set(allListings.flatMap((listing) => listing.tags || [])),
+    ].sort();
+
+    tagFilter.innerHTML = `
+  <option value="">All tags</option>
+  ${tags.map((tag) => `<option value="${tag}">${tag}</option>`).join("")}
+  `;
+  }
+
   displayedCount = listingsPerLoad;
+
+  const allButton = document.querySelector<HTMLButtonElement>("#sort-all");
+
+  if (allButton) {
+    setActiveButton(allButton);
+  }
+
   renderFilteredListings();
 
   const searchInput =
@@ -51,7 +69,15 @@ export async function renderListings(): Promise<void> {
     };
   }
 
-  const allButton = document.querySelector<HTMLButtonElement>("#sort-all");
+  if (tagFilter) {
+    tagFilter.addEventListener("change", () => {
+      selectedTag = tagFilter.value;
+      displayedCount = listingsPerLoad;
+
+      renderFilteredListings(searchInput?.value || "");
+    });
+  }
+
   const newestButton =
     document.querySelector<HTMLButtonElement>("#sort-newest");
   const oldestButton =
@@ -60,18 +86,21 @@ export async function renderListings(): Promise<void> {
   allButton?.addEventListener("click", () => {
     sortOrder = "all";
     displayedCount = listingsPerLoad;
+    setActiveButton(allButton);
     renderFilteredListings(searchInput?.value || "");
   });
 
   newestButton?.addEventListener("click", () => {
     sortOrder = "newest";
     displayedCount = listingsPerLoad;
+    setActiveButton(newestButton);
     renderFilteredListings(searchInput?.value || "");
   });
 
   oldestButton?.addEventListener("click", () => {
     sortOrder = "oldest";
     displayedCount = listingsPerLoad;
+    setActiveButton(oldestButton);
     renderFilteredListings(searchInput?.value || "");
   });
 
@@ -100,10 +129,15 @@ function renderFilteredListings(searchTerm = ""): void {
   if (!listingContainer) return;
 
   const filteredListings = allListings.filter((listing) => {
-    return listing.title
+    const matchesSearch = listing.title
       .toLowerCase()
       .includes(searchTerm.trim().toLowerCase());
+
+    const matchesTag = !selectedTag || listing.tags?.includes(selectedTag);
+
+    return matchesSearch && matchesTag;
   });
+
   if (sortOrder === "newest") {
     filteredListings.sort(
       (a, b) => new Date(b.created).getTime() - new Date(a.created).getTime(),
@@ -123,9 +157,17 @@ function renderFilteredListings(searchTerm = ""): void {
   listingContainer.innerHTML = listingsToDisplay
     .map((listing) => createListingCard(listing))
     .join("");
-    console.log("HTML inserted:", listingContainer.innerHTML.length);
+  console.log("HTML inserted:", listingContainer.innerHTML.length);
 
   if (loadButton) {
     loadButton.hidden = displayedCount >= filteredListings.length;
   }
+}
+
+function setActiveButton(activeButton: HTMLButtonElement): void {
+  const buttons = document.querySelectorAll<HTMLButtonElement>(".filter-btn");
+
+  buttons.forEach((button) => {
+    button.classList.toggle("active", button === activeButton);
+  });
 }

@@ -1,0 +1,16 @@
+@use "variables" as *;
+
+.tag-filter {
+    width: 100;
+    max-width: 450px;
+    padding: 12px 16px;
+    border-radius: $radius;
+    border: 1px solid $border;
+    background-color: $surface;
+    color: $text;
+
+    &:focus {
+        border-color: $primary;
+        box-shadow: 0 0 0 3px rgba(139, 123, 104, 0.15);
+    }
+}
