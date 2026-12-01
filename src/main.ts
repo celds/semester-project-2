@@ -6,7 +6,6 @@ import "./scss/main.scss";
 import heroImage from "./assets/hero1.png";
 import { createNavbar } from "./js/navbar";
 
-
 document.querySelector<HTMLDivElement>("#app")!.innerHTML = `
 ${createNavbar()}
 
@@ -56,12 +55,16 @@ ${createNavbar()}
  </div>
 
  <div class="browse-filters">
- <button class="filter-btn active" type="button">All listings</button>
-  <button class="filter-btn active" type="button">Newest</button>
-   <button class="filter-btn active" type="button">Oldest</button>
-    <button class="filter-btn active" type="button">Endings soon</button>
-    </div>
-    </div>
+  <button class="filter-btn active" id="sort-all" type="button">All listings</button>
+ <button class="filter-btn" id="sort-newest" type="button">Newest</button>
+  <button class="filter-btn" id="sort-oldest" type="button">Oldest</button>
+  
+
+  <select id="tag-filter" class="form-select">
+  <option value="">Tags</option>
+  </select>
+  </div>
+  </div>
 
 <section id="listings" class="container py-5">
 <div id="listing-container" class="row g-4">
