@@ -15,7 +15,7 @@ export function createListingCard(listing: Listing): string {
     listing.bids?.length ? listing.bids[listing.bids.length - 1].amount : 0
   } NOK
 </p>
-    <a href="#" class="btn btn-primary">View listing</a>
+    <a href="?id=${listing.id}" class="btn btn-primary">View listing</a>
     </div>
     </div>
     </div>

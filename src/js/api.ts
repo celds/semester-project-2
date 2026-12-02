@@ -25,3 +25,12 @@ export async function getAllListings() {
 
   return allListings;
 }
+
+export async function getListingById(id: string) {
+  const response = await fetch(
+    `${API_URL}/auction/listings/${id}?_seller=true&_bids=true`,
+  );
+
+  const result = await response.json();
+  return result.data;
+}

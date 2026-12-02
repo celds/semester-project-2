@@ -8,6 +8,8 @@ loader listings + loaded + listing load time fix
 
 search icon
 
+imporve cards + more content 
+
 npx prettier . --write
 
 
