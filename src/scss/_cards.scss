@@ -32,3 +32,40 @@
     margin-bottom: 1rem;
   }
 }
+
+//seller card//
+
+.seller-avatar {
+  width: 48px;
+  height: 48px;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+.seller-section {
+  margin-top: 0;
+  margin-bottom: 2rem;
+
+  .seller-info {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem;
+    background-color: $surface;
+    border: 1px solid $border;
+    border-radius:$radius-large;
+    box-shadow: 0 4px 15px rgba(48, 40, 32, 0.06);
+  }
+
+  h5 {
+    margin-bottom: 0.25rem;
+  }
+}
+
+.listing-detail {
+  background-color: $surface;
+  border: 1px solid $border;
+  border-radius: $radius-large;
+  padding: 2rem;
+  box-shadow: 0 4px 15px rgba(48, 40, 32, 0.06);
+}

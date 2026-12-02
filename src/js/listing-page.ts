@@ -1,5 +1,13 @@
 import { getListingById } from "./api";
 
+interface ListingBid {
+  amount: number;
+  created: string;
+  bidder: {
+    name: string;
+  };
+}
+
 export async function renderListingPage() {
   const params = new URLSearchParams(window.location.search);
   const id = params.get("id");
@@ -17,22 +25,44 @@ export async function renderListingPage() {
 
   app.innerHTML = `
   <section class="container py-5">
+  <div class="row g-5">
+  <div class="col-md-6">
+
+    <section class="seller-section">
+
+        <div class="seller-info">
+        <img
+        src="${listing.seller?.avatar?.url || ""}"
+        alt="${listing.seller?.avatar?.alt || listing.seller?.name || "Seller"}"
+        class="seller-avatar"
+        />
+        <div>
+        <h5>${listing.seller?.name || "unknown seller"}</h5>
+        ${listing.seller?.bio ? `<p>${listing.seller.bio}</p>` : ""}
+        </div>
+        </div>
+        </section>
+   <img
+    src="${listing.media?.[0]?.url || ""}"
+    alt="${listing.media?.[0]?.alt || listing.title}"
+    class="img-fluid listing-detail-image"
+    />
+    </div>
+
+    <div class="col-md-6">
+    <div class="listing-detail">
     <h1>${listing.title}</h1>
-    <p>${listing.description}</p>
+    <p class="listing-description">${listing.description}</p>
 
     <div class="listing-tags">
     ${
       listing.tags?.length
-      ? listing.tags.map((tag) => ` <span class="badge">${tag}</span>`).join(" ")
-      :""
+        ? listing.tags
+            .map((tag: string) => ` <span class="badge">${tag}</span>`)
+            .join(" ")
+        : ""
     }
-      </div>
-    <img
-    src="${listing.media?.[0]?.url || ""}"
-    alt="${listing.media?.[0]?.alt || listing.title}"
-    class="img-fluid"
-    />
-
+    </div>
     <p>
     current bid:${listing.bids?.length ? listing.bids[listing.bids.length - 1].amount : 0} NOK
         </p>
@@ -42,30 +72,28 @@ export async function renderListingPage() {
         </p>
 
         <P> Auction ends: ${new Date(listing.endsAt).toLocaleString()}
-
-        <p>
-        Seller: ${listing.seller?.name || "Unknown seller"}
         </p>
+      
 
-        <img
-        src="${listing.seller?.avatar?.url || ""}"
-        alt="${listing.seller?.avatar.alt || listing.seller?.name}"
-        class="seller-avatar"
-        />
+       <h2>Bid history</h2>
 
-        ${listing.seller?.bio ? `<p>${listing.seller.bio}</p>` : ""}
+          ${
+            listing.bids?.length
+              ? listing.bids
+                  .map(
+                    (bid: ListingBid) => `
 
-        <h2>Bid history</h2>
-
-        ${listing.bids?.length
-          ? listing.bids.map((bid) => `
           <p>
           ${bid.bidder.name} - ${bid.amount} NOK
           <small>${new Date(bid.created).toLocaleTimeString()}</small>
             </p>
-          `).join ("")
-          : "<p>No bids yet.</p>"
-        }
+          `,
+                  )
+                  .join("")
+              : "<p>No bids yet.</p>"
+          }
+        </div>
+      </div>
     </section>
     `;
 }

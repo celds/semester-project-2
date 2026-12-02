@@ -79,7 +79,7 @@ ${createNavbar()}
  `;
 
 if (window.location.search.includes("id=")) {
-    renderListingPage();
+  renderListingPage();
 } else {
-    renderListings();
+  renderListings();
 }
