@@ -1,3 +1,4 @@
+import { renderRegisterPage } from "./js/register";
 import { renderLoginPage } from "./js/login";
 import { renderListingPage } from "./js/listing-page";
 import { renderListings } from "./js/listings";
@@ -13,7 +14,9 @@ const page = params.get("page");
 
 if (page === "login") {
   renderLoginPage();
-} else {
+} else if (page === "register") {
+  renderRegisterPage();
+} else { 
   document.querySelector<HTMLDivElement>("#app")!.innerHTML = `
 ${createNavbar()}
 
