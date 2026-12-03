@@ -78,6 +78,14 @@ Already have an account?
 
     const name = String(formData.get("name") ?? "");
     const email = String(formData.get("email") ?? "");
+
+    if (!/^[a-zA-Z0-9_]+$/.test(name)) {
+      registerMessage.textContent =
+        "Name can only contain letters, numbers and underscores.";
+
+      registerMessage.className = "text-danger mt-3";
+      return;
+    }
     if (!email.endsWith("@stud.noroff.no")) {
       registerMessage.textContent =
         "You must use a @stud.noroff.no email address.";
@@ -87,6 +95,14 @@ Already have an account?
     }
 
     const password = String(formData.get("password") ?? "");
+
+    if (password.length < 8) {
+      registerMessage.textContent =
+        "password must be at least 8 characters long.";
+
+      registerMessage.className = "text-danger mt-3";
+      return;
+    }
 
     try {
       await registerUser(name, email, password);

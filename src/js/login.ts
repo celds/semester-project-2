@@ -69,8 +69,7 @@ export function renderLoginPage() {
 
       saveUserSession(user);
 
-      loginMessage.textContent = "Login successful";
-      loginMessage.className = "text-success mt-3";
+      window.location.href = "/";
 
     } catch (error) {
       loginMessage.textContent =
