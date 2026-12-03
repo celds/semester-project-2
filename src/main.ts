@@ -1,3 +1,4 @@
+import { renderLoginPage } from "./js/login";
 import { renderListingPage } from "./js/listing-page";
 import { renderListings } from "./js/listings";
 import "bootstrap/dist/css/bootstrap.min.css";
@@ -7,7 +8,13 @@ import "./scss/main.scss";
 import heroImage from "./assets/hero1.png";
 import { createNavbar } from "./js/navbar";
 
-document.querySelector<HTMLDivElement>("#app")!.innerHTML = `
+const params = new URLSearchParams(window.location.search);
+const page = params.get("page");
+
+if (page === "login") {
+  renderLoginPage();
+} else {
+  document.querySelector<HTMLDivElement>("#app")!.innerHTML = `
 ${createNavbar()}
 
  <main>
@@ -78,8 +85,9 @@ ${createNavbar()}
  </main>
  `;
 
-if (window.location.search.includes("id=")) {
-  renderListingPage();
-} else {
-  renderListings();
+  if (window.location.search.includes("id=")) {
+    renderListingPage();
+  } else {
+    renderListings();
+  }
 }
