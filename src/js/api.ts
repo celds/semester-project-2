@@ -34,3 +34,23 @@ export async function getListingById(id: string) {
   const result = await response.json();
   return result.data;
 }
+
+export async function getProfile(name: string, accessToken: string) {
+  const response = await fetch(
+    `${API_URL}/auction/profiles/${name}?_listings=true&_wins=true`,
+    {
+      headers: {
+        Authorization: `Bearer ${accessToken}`,
+        "X-Noroff-API-key": import.meta.env.VITE_API_KEY,
+      },
+    },
+  );
+
+  const result = await response.json();
+
+  if (!response.ok) {
+    throw new Error(result.errors?.[0]?.message || "failed to load profile");
+  }
+
+  return result.data;
+}

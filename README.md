@@ -11,8 +11,6 @@ search icon LISTINGS.TS
 improve cards + more content LISTINGS>TS
 Current bid fix Listings.ts
 
-login?register 
-
 show all bids - hide older bids LISTING-PAGE.TS
 
 npx prettier . --write
