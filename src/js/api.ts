@@ -54,3 +54,44 @@ export async function getProfile(name: string, accessToken: string) {
 
   return result.data;
 }
+
+export async function updateProfile(
+  name: string,
+  accessToken: string,
+  bio: string,
+  avatarUrl: string,
+  bannerUrl: string,
+) {
+  const response = await fetch(
+    `${API_URL}/auction/profiles/${name}`,
+    {
+      method: "PUT",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${accessToken}`,
+        "X-Noroff-API-Key": import.meta.env.VITE_API_KEY,
+      },
+      body: JSON.stringify({
+        bio,
+        avatar: {
+          url: avatarUrl,
+          alt: "Profile avatar",
+        },
+        banner: {
+          url: bannerUrl,
+          alt: "Profile banner",
+        },
+      }),
+    },
+  );
+
+  const result = await response.json();
+
+  if (!response.ok) {
+    throw new Error(
+      result.errors?.[0]?.message || "could not update profile",
+    );
+  }
+
+  return result.data;
+}

@@ -1,4 +1,4 @@
-import { getProfile } from "./api";
+import { getProfile, updateProfile } from "./api";
 import { createNavbar } from "./navbar";
 import { getUserSession } from "./auth";
 
@@ -81,6 +81,47 @@ ${
 </div>
 </section>
 
+<section class="edit-profile mt-5">
+<h2>Edit profile</h2>
+
+<form id="edit-profile-form">
+<div class="mb-3">
+<label for="bio" class="form-label">Bio</label>
+<textarea
+id="bio"
+class="form-control"
+maxlength="160"
+>${profile.bio || ""}</textarea>
+</div>
+
+<div class="mb-3">
+<label for="avatar" class="form-label">Avatar URL</label>
+<input
+type="url"
+id="avatar"
+class="form-control"
+value="${profile.avatar?.url || ""}"
+>
+</div>
+
+<div class="mb-3">
+<label for="banner" class="form-label">Banner URL</label>
+<input
+type="url"
+id="banner"
+class="form-control"
+value="${profile.banner?.url || ""}"
+>
+</div>
+
+<button type="submit" class="btn btn-primary">
+Save changed
+</button>
+</form>
+
+<p id="profile-message" class="mt-3"></p>
+</section>
+
 <section class="my-listings mt-5">
 <h2>my listings</h2>
 ${renderListings(profile.listings)}
@@ -92,6 +133,48 @@ ${renderListings(profile.wins)}
 </section>
 </main>
 `;
+
+    const editForm = app.querySelector<HTMLFormElement>("#edit-profile-form");
+
+    const message = app.querySelector<HTMLParagraphElement>("#profile-message");
+
+    editForm?.addEventListener("submit", async (event) => {
+      event.preventDefault();
+
+      const bio = app.querySelector<HTMLTextAreaElement>("#bio")?.value || "";
+
+      const avatarUrl =
+        app.querySelector<HTMLInputElement>("#avatar")?.value || "";
+
+      const bannerUrl =
+        app.querySelector<HTMLInputElement>("#banner")?.value || "";
+
+      try {
+        await updateProfile(
+          user.name,
+          user.accessToken,
+          bio,
+          avatarUrl,
+          bannerUrl,
+        );
+
+        await renderProfilePage();
+
+        const updatedMessage =
+          app.querySelector<HTMLParagraphElement>("#profile-message");
+
+        if (updatedMessage) {
+          updatedMessage.textContent = "profile updated successfully";
+        }
+      } catch (error) {
+        console.error("could not update profile", error);
+
+        if (message) {
+          message.textContent =
+            error instanceof Error ? error.message : "could not update profile";
+        }
+      }
+    });
   } catch (error) {
     console.error("could not load profile", error);
     app.innerHTML = `
