@@ -82,6 +82,11 @@ ${
 </section>
 
 <section class="edit-profile mt-5">
+<button type="button" id="edit-profile-button" class="btn btn-primary">
+Edit profile
+</button>
+
+<div id="edit-profile-container" class="mt-3 d-none">
 <h2>Edit profile</h2>
 
 <form id="edit-profile-form">
@@ -114,12 +119,19 @@ value="${profile.banner?.url || ""}"
 >
 </div>
 
+<div class="d-flex gap-2">
 <button type="submit" class="btn btn-primary">
-Save changed
+Save changes
 </button>
+
+<button type="button" id="cancel-edit" class="btn btn-outline-secondary">
+Cancel
+</button>
+</div>
 </form>
 
 <p id="profile-message" class="mt-3"></p>
+</div>
 </section>
 
 <section class="my-listings mt-5">
@@ -133,6 +145,26 @@ ${renderListings(profile.wins)}
 </section>
 </main>
 `;
+
+    const editButton = app.querySelector<HTMLButtonElement>(
+      "#edit-profile-button",
+    );
+
+    const editContainer = app.querySelector<HTMLDivElement>(
+      "#edit-profile-container",
+    );
+
+    const cancelButton = app.querySelector<HTMLButtonElement>("#cancel-edit");
+
+    editButton?.addEventListener("click", () => {
+      editContainer?.classList.remove("d-none");
+      editButton.classList.add("d-none");
+    });
+
+    cancelButton?.addEventListener("click", () => {
+      editContainer?.classList.add("d-none");
+      editButton?.classList.remove("d-none");
+    });
 
     const editForm = app.querySelector<HTMLFormElement>("#edit-profile-form");
 
