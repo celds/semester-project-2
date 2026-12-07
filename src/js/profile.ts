@@ -16,12 +16,48 @@ export async function renderProfilePage() {
     return;
   }
 
-  const profile = await getProfile(user.name, user.accessToken);
+  try {
+    const profile = await getProfile(user.name, user.accessToken);
 
-  app.innerHTML = `
+    const renderListings = (listings: typeof profile.listings) => {
+      if (!listings.length) {
+        return `<p class="text-muted">No things yet</p>`;
+      }
+
+      return `
+      <div class="row g-4">
+      ${listings
+        .map(
+          (listing) => `
+        <div class="col-12 col-md-6 col-lg-4">
+        <article class="listing-card h-100">
+        ${
+          listing.media?.[0]?.url
+            ? `<img src="${listing.media[0].url}" 
+          alt="${listing.media[0].alt || listing.title}" 
+          class="img-fluid">`
+            : ""
+        }
+        <div class="p-3">
+        <h3>${listing.title}</h3>
+        <p>${listing.description}</p>
+        <a href="?id=${listing.id}" class="btn btn-primary">
+        View listing
+        </a>
+        </div>
+        </article>
+        </div>
+      `,
+        )
+        .join("")}
+      </div>
+      `;
+    };
+
+    app.innerHTML = `
 ${createNavbar()}
 
-<main class="profile-header">
+<main class="container py-5">
 <section class="profile-header">
 <div class="profile-banner">
 ${
@@ -44,6 +80,25 @@ ${
 <p>Credits: ${profile.credits}</p>
 </div>
 </section>
+
+<section class="my-listings mt-5">
+<h2>my listings</h2>
+${renderListings(profile.listings)}
+</section>
+
+<section class="my-wins mt-5">
+<h2>My wins</h2>
+${renderListings(profile.wins)}
+</section>
 </main>
 `;
+  } catch (error) {
+    console.error("could not load profile", error);
+    app.innerHTML = `
+    ${createNavbar()}
+    <main class="container py-5">
+    <p>Could not load your profile, please try again</p>
+    </main>
+  `;
+  }
 }
