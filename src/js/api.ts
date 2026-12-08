@@ -155,3 +155,20 @@ export async function updateListing(
 
   return result.data;
 }
+
+export async function deleteListing(id: string, accessToken: string) {
+  const response = await fetch(`${API_URL}/auction/listings/${id}`, {
+    method: "DELETE",
+    headers: {
+      Authorization: `Bearer ${accessToken}`,
+      "X-Noroff-API-Key": import.meta.env.VITE_API_KEY,
+    },
+  });
+
+  if (!response.ok) {
+    const result = await response.json();
+    throw new Error(result.errors?.[0]?.message || "Could not delete listing");
+  }
+
+  return true;
+}

@@ -1,4 +1,4 @@
-import { getProfile, updateProfile } from "./api";
+import { getProfile, updateProfile, deleteListing } from "./api";
 import { createNavbar } from "./navbar";
 import { getUserSession } from "./auth";
 
@@ -52,7 +52,13 @@ export async function renderProfilePage() {
           isOwnListing
             ? `<a href="?page=edit-listing&id=${listing.id}" class="btn btn-outline-secondary">
           Edit
-          </a>`
+          </a>
+          <button
+          class="btn btn-outline-danger delete-listing-btn"
+          data-id="${listing.id}"
+          >
+          Delete
+          </button>`
             : ""
         }
         </div>
@@ -156,6 +162,40 @@ ${renderListings(profile.wins)}
 </section>
 </main>
 `;
+
+    const deleteButtons = app.querySelectorAll<HTMLButtonElement>(
+      ".delete-listing-btn",
+    );
+
+    deleteButtons.forEach((button) => {
+      button.addEventListener("click", async () => {
+        const listingId = button.dataset.id;
+
+        if (!listingId) {
+          return;
+        }
+
+        const confirmed = window.confirm(
+          "Are you sure you want to delete this listing?",
+        );
+
+        if (!confirmed) {
+          return;
+        }
+
+        try {
+          await deleteListing(listingId, user.accessToken);
+
+          await renderProfilePage();
+        } catch (error) {
+          alert(
+            error instanceof Error
+              ? error.message
+              : "Could not delete listing.",
+          );
+        }
+      });
+    });
 
     const editButton = app.querySelector<HTMLButtonElement>(
       "#edit-profile-button",

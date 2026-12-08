@@ -13,7 +13,7 @@ export function createListingCard(listing: Listing): string {
     <p>
   Current bid: ${
     listing.bids?.length ? listing.bids[listing.bids.length - 1].amount : 0
-  } NOK
+  } Credits
 </p>
     <a href="?id=${listing.id}" class="btn btn-primary">View listing</a>
     </div>

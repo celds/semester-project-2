@@ -66,7 +66,7 @@ export async function renderListingPage() {
     }
     </div>
     <p>
-    current bid:${listing.bids?.length ? listing.bids[listing.bids.length - 1].amount : 0} NOK
+    current bid:${listing.bids?.length ? listing.bids[listing.bids.length - 1].amount : 0} Credits
         </p>
 
         <p>
@@ -86,8 +86,8 @@ export async function renderListingPage() {
                     (bid: ListingBid) => `
 
           <p>
-          ${bid.bidder.name} - ${bid.amount} NOK
-          <small>${new Date(bid.created).toLocaleTimeString()}</small>
+          ${bid.bidder.name} - ${bid.amount} Credits
+          <small>${new Date(bid.created).toLocaleString()}</small>
             </p>
           `,
                   )

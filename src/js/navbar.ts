@@ -39,6 +39,9 @@ export function createNavbar(): string {
    <li class="nav-item">
    <a class="nav-link" href="#" id="logout-button">Log out</a>
    </li>
+   <li class="nav-item">
+   <a class="nav-link" href="?page=create-listing">Create listing</a>
+   </li>
  ` 
  : `
 
