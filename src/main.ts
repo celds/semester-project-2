@@ -1,3 +1,4 @@
+import { renderCreateListingPage } from "./js/create-listing";
 import {renderProfilePage} from "./js/profile";
 import { renderRegisterPage } from "./js/register";
 import { renderLoginPage } from "./js/login";
@@ -19,6 +20,8 @@ if (page === "login") {
   renderRegisterPage();
 } else if (page === "profile") {
   renderProfilePage();
+} else if (page === "create-listing") {
+  renderCreateListingPage();
 } else { 
   document.querySelector<HTMLDivElement>("#app")!.innerHTML = `
 ${createNavbar()}
