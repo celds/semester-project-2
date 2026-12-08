@@ -19,7 +19,10 @@ export async function renderProfilePage() {
   try {
     const profile = await getProfile(user.name, user.accessToken);
 
-    const renderListings = (listings: typeof profile.listings) => {
+    const renderListings = (
+      listings: typeof profile.listings,
+      isOwnListing = false,
+    ) => {
       if (!listings.length) {
         return `<p class="text-muted">No things yet</p>`;
       }
@@ -44,6 +47,14 @@ export async function renderProfilePage() {
         <a href="?id=${listing.id}" class="btn btn-primary">
         View listing
         </a>
+
+        ${
+          isOwnListing
+            ? `<a href="?page=edit-listing&id=${listing.id}" class="btn btn-outline-secondary">
+          Edit
+          </a>`
+            : ""
+        }
         </div>
         </article>
         </div>
@@ -136,7 +147,7 @@ Cancel
 
 <section class="my-listings mt-5">
 <h2>my listings</h2>
-${renderListings(profile.listings)}
+${renderListings(profile.listings, true)}
 </section>
 
 <section class="my-wins mt-5">

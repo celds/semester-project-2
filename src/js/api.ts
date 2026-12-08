@@ -123,3 +123,35 @@ export async function createListing(
 
   return result.data;
 }
+
+export async function updateListing(
+  id: string,
+  accessToken: string,
+  title: string,
+  description: string,
+  tags: string[],
+  media: { url: string; alt: string }[],
+) {
+  const response = await fetch(`${API_URL}/auction/listings/${id}`, {
+    method: "PUT",
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${accessToken}`,
+      "X-Noroff-API-Key": import.meta.env.VITE_API_KEY,
+    },
+    body: JSON.stringify({
+      title,
+      description,
+      tags,
+      media,
+    }),
+  });
+
+  const result = await response.json();
+
+  if (!response.ok) {
+    throw new Error(result.errors?.[0]?.message || "Could not update listing");
+  }
+
+  return result.data;
+}

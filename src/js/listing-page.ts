@@ -1,4 +1,5 @@
 import { getListingById } from "./api";
+import { createNavbar } from "./navbar";
 
 interface ListingBid {
   amount: number;
@@ -24,6 +25,7 @@ export async function renderListingPage() {
   }
 
   app.innerHTML = `
+  ${createNavbar()}
   <section class="container py-5">
   <div class="row g-5">
   <div class="col-md-6">
