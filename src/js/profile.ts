@@ -42,10 +42,10 @@ export async function renderProfilePage() {
           listing.media?.[0]?.url
             ? `<img src="${listing.media[0].url}" 
           alt="${listing.media[0].alt || listing.title}" 
-          class="img-fluid">`
+          class="listing-card-image">`
             : ""
         }
-        <div class="p-3">
+        <div class="listing-card-content">
         <h3>${listing.title}</h3>
         <p>${listing.description}</p>
         <a href="?id=${listing.id}" class="btn btn-primary">
@@ -91,18 +91,18 @@ ${
 <div class="profile-info">
 ${
   profile.avatar?.url
-    ? `<img src="${profile.avatar.url}" alt="${profile.avatar.alt || "profile avatar"}">`
+    ? `<img src="${profile.avatar.url}" alt="${profile.avatar.alt || "profile avatar"}" class="profile-avatar">`
     : ""
 }
 
 <h1>${profile.name}</h1>
 <p>${profile.email}</p>
 <p>${profile.bio || "No bio added yet."}</p>
-<p>Credits: ${profile.credits}</p>
+<p class="profile-credits">Credits: ${profile.credits}</p>
 </div>
 </section>
 
-<section class="edit-profile mt-5">
+<section class="profile-edit-card mt-4">
 <button type="button" id="edit-profile-button" class="btn btn-primary">
 Edit profile
 </button>
@@ -155,12 +155,12 @@ Cancel
 </div>
 </section>
 
-<section class="my-listings mt-5">
+<section class="profile-section my-listings">
 <h2>my listings</h2>
 ${renderListings(profile.listings, true)}
 </section>
 
-<section class="my-bids mt-5">
+<section class="profile-section my-bids">
 <h2>My bids</h2>
 ${renderListings(bidListings)}
 </section>
