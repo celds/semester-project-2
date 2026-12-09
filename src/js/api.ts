@@ -55,6 +55,26 @@ export async function getProfile(name: string, accessToken: string) {
   return result.data;
 }
 
+export async function getUserBids(name: string, accessToken: string) {
+  const response = await fetch(
+    `${API_URL}/auction/profiles/${name}/bids?_listings=true`,
+    {
+      headers: {
+        Authorization: `Bearer ${accessToken}`,
+        "X-Noroff-API-Key": import.meta.env.VITE_API_KEY,
+      },
+    },
+  );
+
+  const result = await response.json();
+
+  if (!response.ok) {
+    throw new Error(result.errors?.[0]?.message || "Could not get your bids");
+  }
+
+  return result.data;
+}
+
 export async function updateProfile(
   name: string,
   accessToken: string,
@@ -178,18 +198,15 @@ export async function placeBid(
   accessToken: string,
   amount: number,
 ) {
-  const response = await fetch(
-    `${API_URL}/auction/listings/${id}/bids`,
-    {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        Authorization: `Bearer ${accessToken}`,
-        "X-Noroff-API-Key": import.meta.env.VITE_API_KEY,
-      },
-      body: JSON.stringify({ amount }),
+  const response = await fetch(`${API_URL}/auction/listings/${id}/bids`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${accessToken}`,
+      "X-Noroff-API-Key": import.meta.env.VITE_API_KEY,
     },
-  );
+    body: JSON.stringify({ amount }),
+  });
 
   const result = await response.json();
 

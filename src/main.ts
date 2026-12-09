@@ -1,3 +1,4 @@
+import { createFooter } from "./js/footer";
 import { renderEditListingPage } from "./js/edit-listing";
 import { renderCreateListingPage } from "./js/create-listing";
 import { renderProfilePage } from "./js/profile";
@@ -12,21 +13,32 @@ import "./scss/main.scss";
 import heroImage from "./assets/hero1.png";
 import { createNavbar } from "./js/navbar";
 
-const params = new URLSearchParams(window.location.search);
-const page = params.get("page");
+function addFooter() {
+  const app = document.querySelector<HTMLDivElement>("#app");
 
-if (page === "login") {
-  renderLoginPage();
-} else if (page === "register") {
-  renderRegisterPage();
-} else if (page === "profile") {
-  renderProfilePage();
-} else if (page === "create-listing") {
-  renderCreateListingPage();
-} else if (page === "edit-listing") {
-  renderEditListingPage();
-} else {
-  document.querySelector<HTMLDivElement>("#app")!.innerHTML = `
+  if (app) {
+    app.insertAdjacentHTML("beforeend", createFooter());
+  }
+}
+
+async function startApp() {
+  const params = new URLSearchParams(window.location.search);
+  const page = params.get("page");
+
+  if (page === "login") {
+    await renderLoginPage();
+  } else if (page === "register") {
+    await renderRegisterPage();
+  } else if (page === "profile") {
+    await renderProfilePage();
+  } else if (page === "create-listing") {
+   await renderCreateListingPage();
+  } else if (page === "edit-listing") {
+   await renderEditListingPage();
+  } else if (params.has("id")) {
+    await renderListingPage();
+  } else {
+    document.querySelector<HTMLDivElement>("#app")!.innerHTML = `
 ${createNavbar()}
 
  <main>
@@ -97,9 +109,10 @@ ${createNavbar()}
  </main>
  `;
 
-  if (window.location.search.includes("id=")) {
-    renderListingPage();
-  } else {
-    renderListings();
+    await renderListings();
   }
+
+  addFooter();
 }
+
+startApp();

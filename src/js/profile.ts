@@ -1,4 +1,4 @@
-import { getProfile, updateProfile, deleteListing } from "./api";
+import { getProfile, updateProfile, deleteListing, getUserBids } from "./api";
 import { createNavbar } from "./navbar";
 import { getUserSession } from "./auth";
 
@@ -18,6 +18,10 @@ export async function renderProfilePage() {
 
   try {
     const profile = await getProfile(user.name, user.accessToken);
+    const bids = await getUserBids(user.name, user.accessToken);
+
+    console.log("My bids:", bids);
+    const bidListings = bids.map((bid) => bid.listing);
 
     const renderListings = (
       listings: typeof profile.listings,
@@ -156,9 +160,9 @@ Cancel
 ${renderListings(profile.listings, true)}
 </section>
 
-<section class="my-wins mt-5">
-<h2>My wins</h2>
-${renderListings(profile.wins)}
+<section class="my-bids mt-5">
+<h2>My bids</h2>
+${renderListings(bidListings)}
 </section>
 </main>
 `;
