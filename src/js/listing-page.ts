@@ -1,5 +1,6 @@
-import { getListingById } from "./api";
+import { getListingById, placeBid } from "./api";
 import { createNavbar } from "./navbar";
+import { getUserSession } from "./auth";
 
 interface ListingBid {
   amount: number;
@@ -23,6 +24,14 @@ export async function renderListingPage() {
   if (!app) {
     return;
   }
+
+  const user = getUserSession();
+
+  const highestBid = listing.bids?.length
+    ? Math.max(...listing.bids.map((bid: ListingBid) => bid.amount))
+    : 0;
+
+  const isOwnListing = user?.name === listing.seller?.name;
 
   app.innerHTML = `
   ${createNavbar()}
@@ -65,9 +74,45 @@ export async function renderListingPage() {
         : ""
     }
     </div>
+
     <p>
-    current bid:${listing.bids?.length ? listing.bids[listing.bids.length - 1].amount : 0} Credits
-        </p>
+  Current bid: ${highestBid} Credits
+  </p>
+
+    ${
+      !user
+        ? `
+      <div class="bid-section">
+      <p>Log in or sign up to place a bid.</p>
+      <a href="?page=login" class="btn btn-primary">Log in</a>
+      <a href="?page=register" class="btn btn-outline-secondary">Sign up</a>
+      </div>
+
+      `
+        : isOwnListing
+          ? `<p>You cannot bid on your own listing.</p>`
+          : ` 
+    <div class="bid-section">
+    <form id="bid-form">
+    <label for="bid-amount" class="form-label">Your bid</label>
+    <input
+    type="number"
+    id="bid-amount"
+    class="form-control"
+    min="${highestBid + 1}"
+    step ="1"
+    required
+    />
+
+    <button type="submit" class="btn btn-primary mt-3">
+    Place bid
+    </button>
+
+    <p id="bid-message" class="mt-2"></p>
+    </form>
+    </div>
+    `
+    }
 
         <p>
         number of bids: ${listing.bids?.length || 0}
@@ -98,4 +143,36 @@ export async function renderListingPage() {
       </div>
     </section>
     `;
+
+  const bidForm = app.querySelector<HTMLFormElement>("#bid-form");
+
+  bidForm?.addEventListener("submit", async (event) => {
+    event.preventDefault();
+
+    if (!user) {
+      return;
+    }
+
+    const bidInput = app.querySelector<HTMLInputElement>("#bid-amount");
+    const message = app.querySelector<HTMLParagraphElement>("#bid-message");
+
+    if (!bidInput || !message) {
+      return;
+    }
+
+    const amount = Number(bidInput.value);
+
+    if (!Number.isInteger(amount) || amount <= highestBid) {
+      message.textContent = `Your bid must be higher than ${highestBid} Credits.`;
+      return;
+    }
+
+    try {
+      await placeBid(id, user.accessToken, amount);
+      await renderListingPage();
+    } catch (error) {
+      message.textContent =
+        error instanceof Error ? error.message : "Could not place bid.";
+    }
+  });
 }

@@ -172,3 +172,30 @@ export async function deleteListing(id: string, accessToken: string) {
 
   return true;
 }
+
+export async function placeBid(
+  id: string,
+  accessToken: string,
+  amount: number,
+) {
+  const response = await fetch(
+    `${API_URL}/auction/listings/${id}/bids`,
+    {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${accessToken}`,
+        "X-Noroff-API-Key": import.meta.env.VITE_API_KEY,
+      },
+      body: JSON.stringify({ amount }),
+    },
+  );
+
+  const result = await response.json();
+
+  if (!response.ok) {
+    throw new Error(result.errors?.[0]?.message || "Could not place bid");
+  }
+
+  return result.data;
+}
