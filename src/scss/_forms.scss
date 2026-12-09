@@ -14,3 +14,72 @@
     box-shadow: 0 0 0 3px rgba(139, 123, 104, 0.15);
   }
 }
+
+.auth-page {
+  min-height: 75vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem 1rem;
+}
+
+.auth-form {
+  width: 100%;
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 2.5rem;
+  background-color: $surface;
+  border: 1px solid $border;
+  border-radius: $radius-large;
+  box-shadow: 0 8px 25px rgba(48, 40, 32, 0.07);
+
+  h1 {
+    margin-bottom: 0.5rem;
+    text-align: center;
+  }
+
+  .auth-description {
+    color: $muted;
+    text-align: center;
+    margin-bottom: 2rem;
+  }
+
+  .form-label {
+    color: $text;
+    font-weight: 500;
+  }
+
+  .form-control {
+    padding: 0.8rem 1rem;
+    border: 1px solid $border;
+    border-radius: $radius;
+    background-color: $background;
+
+    &:focus {
+      border-color: $primary;
+      box-shadow: 0 0 0 3px rgba(139, 123, 104, 0.15);
+    }
+  }
+
+  .btn {
+    padding: 0.8rem;
+    margin-top: 0.5rem;
+  }
+
+  .auth-switch {
+    text-align: center;
+    margin-top: 1.5rem;
+    margin-bottom: 0;
+    color: $muted;
+
+    a {
+      font-weight: 600;
+    }
+  }
+}
+
+@media (max-width: 576px) {
+  .auth-form {
+    padding: 1.5rem;
+  }
+}

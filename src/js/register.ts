@@ -8,8 +8,8 @@ export function renderRegisterPage() {
   }
 
   app.innerHTML = `
-<section class="container py-5">
-<div class="auth-form">
+  <main class="auth-page">
+<section class="auth-form">
 <h1>Sign up</h1>
 
 <form id="register-form">
@@ -20,6 +20,7 @@ type="text"
 id="name"
 name="name"
 class="form-control"
+placeholder="Username"
 required
 />
 </div>
@@ -31,6 +32,7 @@ type="email"
 id="email"
 name="email"
 class="form-control"
+placeholder="Your Noroff email"
 required
 />
 </div>
@@ -42,6 +44,7 @@ type="password"
 id="password"
 name="password"
 class="form-control"
+placeholder="Create a password"
 required
 />
 </div>
@@ -53,7 +56,7 @@ Sign up
 </button>
 </form>
 
-<p class="mt-3">
+<p class="auth-switch">
 Already have an account?
 <a href="?page=login">Log in</a>
 </p>

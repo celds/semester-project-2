@@ -8,8 +8,8 @@ export function renderLoginPage() {
   }
 
   app.innerHTML = `
-    <section class="container py-5">
-    <div class="auth-form">
+  <main class="auth-page">
+    <section class="auth-form">
     <h1>Log in</h1>
     
     <form id="login-form">
@@ -20,6 +20,7 @@ export function renderLoginPage() {
     id="email"
     name="email"
     class="form-control"
+    placeholder="Your email"
     required
     />
     </div>
@@ -31,6 +32,7 @@ export function renderLoginPage() {
     id="password"
     name="password"
     class="form-control"
+    placeholder="Your password"
     required
     />
     </div>
@@ -41,7 +43,7 @@ export function renderLoginPage() {
     </button>
     </form>
     
-    <p class="mt-3">
+    <p class="auth-switch">
     Don't have an account?
     <a href="?page=register">Sign up</a>
     </p>
