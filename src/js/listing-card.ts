@@ -11,8 +11,11 @@ export function createListingCard(listing: Listing): string {
     <div class="listing-card-content">
     <h3>${listing.title}</h3>
     <p>
+  <p>
   Current bid: ${
-    listing.bids?.length ? listing.bids[listing.bids.length - 1].amount : 0
+    listing.bids?.length
+      ? Math.max(...listing.bids.map((bid) => bid.amount))
+      : 0
   } Credits
 </p>
     <a href="?id=${listing.id}" class="btn btn-primary">View listing</a>

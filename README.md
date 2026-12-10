@@ -8,7 +8,6 @@ loader listings + loaded + listing load time fix LISTINGS.TS
 
 search icon LISTINGS.TS
 
-improve cards + more content LISTINGS>TS
 Current bid fix Listings.ts
 
 show all bids - hide older bids LISTING-PAGE.TS

@@ -151,13 +151,10 @@ function renderFilteredListings(searchTerm = ""): void {
   }
 
   const listingsToDisplay = filteredListings.slice(0, displayedCount);
-  console.log("Filtered listings:", filteredListings.length);
-  console.log("Listings to display:", listingsToDisplay.length);
 
   listingContainer.innerHTML = listingsToDisplay
     .map((listing) => createListingCard(listing))
     .join("");
-  console.log("HTML inserted:", listingContainer.innerHTML.length);
 
   if (loadButton) {
     loadButton.hidden = displayedCount >= filteredListings.length;

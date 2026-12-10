@@ -71,7 +71,6 @@ ${createNavbar()}
 
  <div class="browse header">
  <h2> Explore auctions</h2>
- <p>Find something worth bidding on<p> 
  </div>
 
  <div class="browse-toolbar">

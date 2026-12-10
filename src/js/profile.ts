@@ -19,8 +19,6 @@ export async function renderProfilePage() {
   try {
     const profile = await getProfile(user.name, user.accessToken);
     const bids = await getUserBids(user.name, user.accessToken);
-
-    console.log("My bids:", bids);
     const bidListings = bids.map((bid) => bid.listing);
 
     const renderListings = (
