@@ -18,7 +18,9 @@ export function createListingCard(listing: Listing): string {
       : 0
   } Credits
 </p>
+<div class="profile-card-buttons">
     <a href="?id=${listing.id}" class="btn btn-primary">View listing</a>
+    </div>
     </div>
     </div>
     </div>

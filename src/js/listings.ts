@@ -33,6 +33,14 @@ export async function renderListings(): Promise<void> {
 
   if (!listingContainer) return;
 
+  listingContainer.innerHTML = `
+  <div class="d-flex justify-content-center py-5">
+  <div class="spinner-border" role="status">
+  <span class="visually-hidden">Loading...</span>
+  </div>
+  </div>
+`;
+
   allListings = await getAllListings();
 
   const tagFilter = document.querySelector<HTMLSelectElement>("#tag-filter");

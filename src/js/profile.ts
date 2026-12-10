@@ -46,6 +46,7 @@ export async function renderProfilePage() {
         <div class="listing-card-content">
         <h3>${listing.title}</h3>
         <p>${listing.description}</p>
+        <div class="profile-card-buttons">
         <a href="?id=${listing.id}" class="btn btn-primary">
         View listing
         </a>
@@ -63,6 +64,7 @@ export async function renderProfilePage() {
           </button>`
             : ""
         }
+        </div>
         </div>
         </article>
         </div>
