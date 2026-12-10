@@ -90,7 +90,7 @@ export async function renderListingPage() {
 
       `
         : isOwnListing
-          ? `<p>You cannot bid on your own listing.</p>`
+          ? `<p class="text-danger">You cannot bid on your own listing.</p>`
           : ` 
     <div class="bid-section">
     <form id="bid-form">
@@ -113,10 +113,6 @@ export async function renderListingPage() {
     </div>
     `
     }
-
-        <p>
-        number of bids: ${listing.bids?.length || 0}
-        </p>
 
         <P> Auction ends: ${new Date(listing.endsAt).toLocaleString()}
         </p>

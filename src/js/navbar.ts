@@ -7,7 +7,7 @@ export function createNavbar(): string {
 
     <nav class="navbar navbar-expand-lg">
     <div class="container">
-    <a class="navbar-brand" href="#">Auction</a>
+    <a class="navbar-brand" href="/">Auction</a>
     <button class="navbar-toggler"
     type="button"
     data-bs-toggle="collapse"

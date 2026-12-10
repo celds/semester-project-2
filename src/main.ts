@@ -13,6 +13,18 @@ import "./scss/main.scss";
 import heroImage from "./assets/hero1.png";
 import { createNavbar } from "./js/navbar";
 
+function showLoadingScreen() {
+  const app = document.querySelector<HTMLDivElement>("#app");
+
+  if (app) {
+    app.innerHTML = `
+      <div class="loading-screen">
+        <div class="loading-spinner"></div>
+      </div>
+    `;
+  }
+}
+
 function addFooter() {
   const app = document.querySelector<HTMLDivElement>("#app");
 
@@ -22,6 +34,8 @@ function addFooter() {
 }
 
 async function startApp() {
+  showLoadingScreen();
+
   const params = new URLSearchParams(window.location.search);
   const page = params.get("page");
 
@@ -32,9 +46,9 @@ async function startApp() {
   } else if (page === "profile") {
     await renderProfilePage();
   } else if (page === "create-listing") {
-   await renderCreateListingPage();
+    await renderCreateListingPage();
   } else if (page === "edit-listing") {
-   await renderEditListingPage();
+    await renderEditListingPage();
   } else if (params.has("id")) {
     await renderListingPage();
   } else {

@@ -1,4 +1,11 @@
+import type { Listing } from "./listings";
+
 const API_URL = "https://v2.api.noroff.dev";
+type UserBid = {
+  id: string;
+  amount: number;
+  listing: Listing;
+};
 
 export async function getListings(page = 1) {
   const response = await fetch(
@@ -56,7 +63,10 @@ export async function getProfile(name: string, accessToken: string) {
   return result.data;
 }
 
-export async function getUserBids(name: string, accessToken: string) {
+export async function getUserBids(
+  name: string,
+  accessToken: string,
+): Promise<UserBid[]> {
   const response = await fetch(
     `${API_URL}/auction/profiles/${name}/bids?_listings=true`,
     {

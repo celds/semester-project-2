@@ -1,4 +1,12 @@
-import { getProfile, updateProfile, deleteListing, getUserBids } from "./api";
+import { createListingCard } from "./listing-card";
+import {
+  getProfile,
+  updateProfile,
+  deleteListing,
+  getUserBids,
+  getListingById,
+} from "./api";
+import type { Listing } from "./listings";
 import { createNavbar } from "./navbar";
 import { getUserSession } from "./auth";
 
@@ -21,10 +29,15 @@ export async function renderProfilePage() {
     const bids = await getUserBids(user.name, user.accessToken);
     const bidListings = bids.map((bid) => bid.listing);
 
-    const renderListings = (
-      listings: typeof profile.listings,
-      isOwnListing = false,
-    ) => {
+    const favoriteIds: string[] = JSON.parse(
+      localStorage.getItem("auction-favorites") || "[]",
+    );
+
+    const favoriteListings = await Promise.all(
+      favoriteIds.map((id) => getListingById(id)),
+    );
+
+    const renderListings = (listings: Listing[], isOwnListing = false) => {
       if (!listings.length) {
         return `<p class="text-muted">No things yet</p>`;
       }
@@ -164,8 +177,49 @@ ${renderListings(profile.listings, true)}
 <h2>My bids</h2>
 ${renderListings(bidListings)}
 </section>
+
+<section class="profile-section my-favorites">
+<h2>My favorites</h2>
+<div class="row g-4">
+${favoriteListings.map((listing) => createListingCard(listing)).join("")}
+</div>
+</section>
 </main>
 `;
+
+    const favoritesSection = app.querySelector<HTMLElement>(".my-favorites");
+
+    favoritesSection?.addEventListener("click", (event) => {
+      const button = (event.target as HTMLElement).closest<HTMLButtonElement>(
+        ".favorite-btn",
+      );
+
+      if (!button) return;
+
+      const listingId = button.dataset.favoriteId;
+
+      if (!listingId) return;
+
+      const favorites: string[] = JSON.parse(
+        localStorage.getItem("auction-favorites") || "[]",
+      );
+
+      const updatedFavorites = favorites.filter((id) => id !== listingId);
+
+      localStorage.setItem(
+        "auction-favorites",
+        JSON.stringify(updatedFavorites),
+      );
+
+      button.closest(".col-12")?.remove();
+
+      if (updatedFavorites.length === 0 && favoritesSection) {
+        favoritesSection.innerHTML = `
+      <h2>My favorites</h2>
+      <p class="text-muted">No favorite listings yet.</p>
+    `;
+      }
+    });
 
     const deleteButtons = app.querySelectorAll<HTMLButtonElement>(
       ".delete-listing-btn",

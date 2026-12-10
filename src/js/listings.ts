@@ -33,6 +33,8 @@ export async function renderListings(): Promise<void> {
 
   if (!listingContainer) return;
 
+  listingContainer.onclick = handleFavoriteClick;
+
   listingContainer.innerHTML = `
   <div class="d-flex justify-content-center py-5">
   <div class="spinner-border" role="status">
@@ -176,3 +178,33 @@ function setActiveButton(activeButton: HTMLButtonElement): void {
     button.classList.toggle("active", button === activeButton);
   });
 }
+
+
+function handleFavoriteClick(event: MouseEvent): void {
+  const button = (event.target as HTMLElement).closest<HTMLButtonElement>(
+    ".favorite-btn",
+  );
+
+  if (!button) return;
+
+  const listingId = button.dataset.favoriteId;
+
+  if (!listingId) return;
+
+  const favorites: string[] = JSON.parse(
+    localStorage.getItem("auction-favorites") || "[]",
+  );
+
+  const favoriteIndex = favorites.indexOf(listingId);
+
+  if (favoriteIndex === -1) {
+    favorites.push(listingId);
+  } else {
+    favorites.splice(favoriteIndex, 1);
+  }
+
+  localStorage.setItem("auction-favorites", JSON.stringify(favorites));
+
+  button.textContent = favorites.includes(listingId) ? "♥" : "♡";
+}
+
