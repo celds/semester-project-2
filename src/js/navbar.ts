@@ -7,7 +7,7 @@ export function createNavbar(): string {
 
     <nav class="navbar navbar-expand-lg">
     <div class="container">
-    <a class="navbar-brand" href="/">Auction</a>
+    <a class="navbar-brand" href="./">Auction</a>
     <button class="navbar-toggler"
     type="button"
     data-bs-toggle="collapse"
@@ -30,7 +30,7 @@ export function createNavbar(): string {
   }
     <ul class="navbar-nav ms-auto gap-lg-4 align-items-lg-center">
      <li class="nav-item">
-    <a class="nav-link" href="/">Home</a>
+    <a class="nav-link" href="./">Home</a>
     </li>
     ${user ? `
    <li class="nav-item">
@@ -100,7 +100,7 @@ if (user) {
 
     event.preventDefault();
     logoutUser();
-    window.location.href = "/";
+    window.location.href = "./";
   });
 }
 

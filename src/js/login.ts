@@ -71,7 +71,7 @@ export function renderLoginPage() {
 
       saveUserSession(user);
 
-      window.location.href = "/";
+      window.location.href = "./";
 
     } catch (error) {
       loginMessage.textContent =
